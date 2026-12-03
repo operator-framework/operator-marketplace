@@ -9,7 +9,6 @@ USER marketplace-operator
 COPY --from=builder /go/src/github.com/operator-framework/operator-marketplace/build/_output/bin/marketplace-operator /usr/bin
 COPY defaults /defaults
 COPY manifests /manifests
-COPY vendor/github.com/openshift/api/config/v1/zz_generated.crd-manifests/*operatorhubs.crd.yaml /manifests
 
 USER root
 RUN sed -i 's;registry.redhat.io;registry.access.redhat.com;' /defaults/03_community_operators.yaml
