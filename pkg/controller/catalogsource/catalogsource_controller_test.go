@@ -148,11 +148,11 @@ func TestReconcile(t *testing.T) {
 		originalDir := defaults.Dir
 		t.Cleanup(func() {
 			defaults.Dir = originalDir
-			assert.NoError(t, defaults.PopulateGlobals(""))
+			assert.NoError(t, defaults.PopulateGlobals())
 			operatorhub.GetSingleton().Set(configv1.OperatorHubSpec{})
 		})
 		defaults.Dir = "../../../defaults"
-		require.NoError(t, defaults.PopulateGlobals(""))
+		require.NoError(t, defaults.PopulateGlobals())
 		operatorhub.GetSingleton().Set(configv1.OperatorHubSpec{})
 
 		c := newFakeClientBuilder(t).Build()

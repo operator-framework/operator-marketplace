@@ -267,7 +267,7 @@ func TestShippedDefaultsExcludeRemovedSources(t *testing.T) {
 	t.Cleanup(func() { Dir = originalDir })
 	Dir = "../../defaults"
 
-	definitions, _, err := populateDefsConfig(Dir, "")
+	definitions, _, err := populateDefsConfig(Dir)
 	require.NoError(t, err)
 	require.NotEmpty(t, definitions)
 
